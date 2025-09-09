@@ -1,115 +1,119 @@
-import Image from "next/image";
-import { Geist, Geist_Mono } from "next/font/google";
+import React from 'react';
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+type Feature = {
+  title: string;
+  description: string;
+};
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const features: Feature[] = [
+  {
+    title: '🔒 Local-First Architecture',
+    description: 'Your data stays with you. No cloud dependency, full privacy.',
+  },
+  {
+    title: '🧠 AI-Powered Structuring',
+    description: 'Automatically organize and summarize PDFs for faster insights.',
+  },
+  {
+    title: '📄 Seamless PDF Exploration',
+    description: 'Search, annotate, and navigate documents with intuitive tools.',
+  },
+  {
+    title: '⚡ Google-Free Alternative',
+    description: 'All the power of NotebookLM, without the cloud or compromise.',
+  },
+];
 
-export default function Home() {
+const styles: { [key: string]: React.CSSProperties } = {
+  page: {
+    fontFamily: 'Inter, sans-serif',
+    backgroundColor: '#0f0f0f',
+    color: '#ffffff',
+    minHeight: '100vh',
+    padding: '2rem',
+  },
+  header: {
+    textAlign: 'center',
+    padding: '3rem 1rem',
+    background: 'linear-gradient(90deg, #1f1f1f, #2c2c2c)',
+    borderRadius: '12px',
+  },
+  title: {
+    fontSize: '3rem',
+    marginBottom: '0.5rem',
+  },
+  subtitle: {
+    fontSize: '1.2rem',
+    color: '#bbbbbb',
+  },
+  button: {
+    marginTop: '1.5rem',
+    padding: '0.75rem 1.5rem',
+    fontSize: '1rem',
+    backgroundColor: '#00bfa6',
+    color: '#fff',
+    border: 'none',
+    borderRadius: '6px',
+    cursor: 'pointer',
+  },
+  features: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    marginTop: '3rem',
+    gap: '1.5rem',
+  },
+  featureCard: {
+    backgroundColor: '#1e1e1e',
+    padding: '2rem',
+    borderRadius: '12px',
+    flex: '1 1 300px',
+    boxShadow: '0 0 10px rgba(0, 191, 166, 0.2)',
+  },
+  featureTitle: {
+    color: '#00bfa6',
+    marginBottom: '0.5rem',
+  },
+  footer: {
+    textAlign: 'center',
+    marginTop: '4rem',
+    padding: '2rem',
+    color: '#888',
+    borderTop: '1px solid #222',
+  },
+};
+
+const LandingPage: React.FC = () => {
+  const handleCTA = (): void => {
+    alert('NotebookLM Local is launching soon. Stay tuned!');
+  };
+
   return (
-    <div
-      className={`${geistSans.className} ${geistMono.className} font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20`}
-    >
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              pages/index.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+    <div style={styles.page}>
+      <header style={styles.header}>
+        <h1 style={styles.title}>NotebookLM Local</h1>
+        <p style={styles.subtitle}>
+          AI-Powered PDF Structuring & Exploration — Locally Yours
+        </p>
+        <button style={styles.button} onClick={handleCTA}>
+          Get Started
+        </button>
+      </header>
+
+      <section style={styles.features}>
+        {features.map((feature, index) => (
+          <div key={index} style={styles.featureCard}>
+            <h3 style={styles.featureTitle}>{feature.title}</h3>
+            <p>{feature.description}</p>
+          </div>
+        ))}
+      </section>
+
+      <footer style={styles.footer}>
+        &copy; 2025 NotebookLM Local. Built for privacy, powered by intelligence.
       </footer>
     </div>
   );
-}
+};
+
+export default LandingPage;
