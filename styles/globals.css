@@ -1,24 +1,44 @@
 @import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
   --background: #ffffff;
   --foreground: #171717;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #000000;
+    --foreground: #fbfffc;
   }
+
+  .rd3t-link path {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: draw 4.8s ease-out forwards;
 }
 
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+}
+.custom-tree-link {
+  stroke: #00FFAA;
+  stroke-width: 2px;
+  fill: none;
+  filter: drop-shadow(0 0 3px #00FFAA);
+  transition: stroke-dashoffset 1s ease, opacity 1s ease;
+}
+
+.rd3t-link {
+  stroke: #d7ff38 !important;
+  stroke-width: 2px !important;
+  filter: drop-shadow(0 0 10px #d8ff14);
+}
 body {
   background: var(--background);
   color: var(--foreground);
